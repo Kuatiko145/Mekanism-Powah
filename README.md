@@ -98,4 +98,4 @@ LICENSE                    MIT
 - **Powah! Rearchitected（LGPLv3）** 是必需依赖与充能配方数据来源；本 jar 不包含其代码或贴图。Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动，不包含其代码。
 - 感谢 Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、Powah! Rearchitected、JEI 的开发者，以及 Factory Age 整合包与 Mekanical Create。
 
-> 本模组与 Powah、Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、JEI 或 Factory Age 的作者无隶属或背书关系。
+> 本模组与 Powah、Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、JEI 的作者无隶属或背书关系。
