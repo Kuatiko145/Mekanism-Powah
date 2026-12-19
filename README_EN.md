@@ -39,14 +39,6 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
 3. Download `Mekanism_Powah-NeoForge-1.21.1-1.5.0.jar` from [GitHub Releases](../../releases/latest) (or CurseForge / Modrinth) into `mods/` on client and server.
 4. Remove any older Mekanism Powah jar.
 
-## Compatibility notes
-
-- **Old `powah_charging_factory` worlds/items are not compatible** — since 1.2.0 the mod ID/namespace is `mekanism_powah`; no automatic migration.
-- **Upgrading a Charging Crafting Factory from 1.3.0 or earlier to 1.4+:** empty its inventory and upgrades first (layout changed from 12/4 to 48/24 slots); Charging Factories are unaffected.
-- **Since 1.4.1:** upgrade levels, GUI layout and displayed FE/t update immediately after install/remove/load. Extra output columns are real; with Stack 8 a 512-item batch fills the first 8 slots, then later ticks fill the remaining columns.
-- **Removing optional mods from an existing full-environment save (important):** Absolute..Infinite blocks come from Extras and disappear without it; custom upgrade NBT ordinals are **16/17** with Extras+Empowered, **10/11** with Extras only and **7/8** with neither, so old Energy-Saving/Capacity Expansion upgrades may be lost. Back up the save and remove those machines/upgrades before dropping optional mods; keep Extras+Empowered to continue an old full-environment world.
-- Shipped Mixin config (Upgrade enum, UpgradeUtils mapping, energy-container FE/t, mutable slot coordinates) was tested in automated dedicated-server runs in full, Extras-only and Powah+Mekanism-only environments. Client rendering/JEI are not exhaustively tested; please include the current jar version and `latest.log` when reporting issues.
-
 ## Performance
 
 A 1.4.2 optimization pass reworked the hot paths without changing gameplay values: shared recipe cache, item-indexed single-ingredient lookup, cached idle scans, batch candidate matrices, start-plan reuse and whole-batch output insertion. Dedicated-server microbenchmark (minimal dependency set, 14 energizing recipes, 3 rounds, min ns/tick, 1.4.1 → 1.4.2): idle crafting −65.5% to −96.7%, active Stack-8 crafting −52.6%, idle charging −88.3%/−88.8%, active 17-lane charging −50.2%. These are server-thread microbenchmarks, not full-modpack TPS or client rendering. 1.5.0 only adds cached availability checks on those paths and was not re-benchmarked. See [CHANGELOG.md](CHANGELOG.md) for details.
