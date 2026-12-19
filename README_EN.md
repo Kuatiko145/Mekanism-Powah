@@ -77,6 +77,6 @@ LICENSE                    MIT
 - **Code, original asset edits, documentation:** MIT — see [LICENSE](LICENSE).
 - Block body textures are modified from **Mekanism's** MIT-licensed infusing factory textures; the two upgrade icons are modified from Mekanism's MIT-licensed Speed Upgrade icon; Absolute..Infinite LED models/textures are copies of **Mekanism Extras'** MIT-licensed assets kept in our namespace. Provenance, PSDs and references are in [texture-work/README.md](texture-work/README.md).
 - **Powah! Rearchitected** is LGPLv3; it is a required dependency and the energizing recipe-data source. No Powah code or assets are bundled. Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations; their code is not bundled.
-- Thanks to the authors of Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, Powah! Rearchitected and JEI, and to the Factory Age modpack and Mekanical Create.
+- Thanks to the authors of Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, Powah! Rearchitected and JEI.
 
 > Not affiliated with or endorsed by the authors of Powah, Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, JEI.
