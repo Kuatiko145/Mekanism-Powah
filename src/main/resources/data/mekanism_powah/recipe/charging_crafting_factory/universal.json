@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mekanism_powah",
+  "key": {
+    "A": {
+      "tag": "powah:energizing_rods"
+    },
+    "B": {
+      "item": "powah:energizing_orb"
+    },
+    "C": {
+      "item": "mekanism:basic_control_circuit"
+    },
+    "D": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_powah:universal_charging_crafting_factory"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "mekanism_powah:block/factory/body",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "mekanism_powah:block/factory/body/factory_front_active",
+    "front": "mekanism_powah:block/factory/body/factory_front_active"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mekanism_powah",
+  "key": {
+    "A": {
+      "tag": "mekanism_powah:glass_any_color"
+    },
+    "B": {
+      "tag": "mekanism:alloys/atomic"
+    },
+    "C": {
+      "tag": "c:dusts/gold"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_powah:capacity_expansion_upgrade"
+  }
+}

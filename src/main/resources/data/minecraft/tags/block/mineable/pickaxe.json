@@ -1,0 +1,47 @@
+{
+  "replace": false,
+  "values": [
+    "mekanism_powah:universal_charging_factory",
+    "mekanism_powah:basic_charging_factory",
+    "mekanism_powah:advanced_charging_factory",
+    "mekanism_powah:elite_charging_factory",
+    "mekanism_powah:ultimate_charging_factory",
+    {
+      "id": "mekanism_powah:absolute_charging_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:supreme_charging_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:cosmic_charging_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:infinite_charging_factory",
+      "required": false
+    },
+    "mekanism_powah:universal_charging_crafting_factory",
+    "mekanism_powah:basic_charging_crafting_factory",
+    "mekanism_powah:advanced_charging_crafting_factory",
+    "mekanism_powah:elite_charging_crafting_factory",
+    "mekanism_powah:ultimate_charging_crafting_factory",
+    {
+      "id": "mekanism_powah:absolute_charging_crafting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:supreme_charging_crafting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:cosmic_charging_crafting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism_powah:infinite_charging_crafting_factory",
+      "required": false
+    }
+  ]
+}

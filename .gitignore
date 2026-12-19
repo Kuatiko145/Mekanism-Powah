@@ -1,0 +1,19 @@
+build/
+dist/
+.tools/
+dev-notes/
+.gradle/
+.idea/
+*.iml
+run/
+*.log
+hs_err_pid*
+Thumbs.db
+.DS_Store
+
+# Internal release / test / development notes — kept locally, not part of the public repo
+docs/UPLOAD_GUIDE.md
+docs/RELEASE_CHECKLIST.md
+docs/PLATFORM_DESCRIPTIONS.md
+docs/TESTING.md
+docs/*.txt

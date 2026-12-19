@@ -1,0 +1,77 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mixins]]
+config="mekanism_powah.mixins.json"
+
+[[mods]]
+modId="mekanism_powah"
+version="1.5.0"
+displayName="Mekanism Powah"
+authors="Factory Age"
+logoFile="icon.png"
+credits="Textures derived from Mekanism's MIT-licensed infusing factory and speed upgrade icon; built on Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed and Powah! Rearchitected APIs. Thanks to their authors and to the Factory Age modpack."
+# After creating the GitHub repository, add:
+# issueTrackerURL="https://github.com/<your-name>/<repo>/issues"
+# displayURL="https://github.com/<your-name>/<repo>"
+description='''
+Mekanism Powah - Powah! Rearchitected x Mekanism addon.
+Adds two Mekanism-style factory families (Charging Factory and Charging Crafting Factory) in up to nine tiers: Universal (untiered), Basic, Advanced, Elite, Ultimate, plus Absolute, Supreme, Cosmic and Infinite when Mekanism Extras is installed.
+- Charging Factory: runs single-input Powah energizing recipes. Universal keeps a Crusher-style single line; Basic..Ultimate have 3/5/7/9 processing lines, and with Mekanism Extras the Absolute..Infinite tiers add 11/13/15/17 lines, with stackable inputs and a native Auto-sort (auto-split) tab.
+- Charging Crafting Factory: runs multi-input Powah energizing recipes (2-12 ingredients). Default layout is 4 rows x 4 columns of inputs and 4 rows x 2 columns of outputs; Capacity Expansion adds 2 input columns and 1 output column per level (up to 4x12 inputs and 4x6 outputs). Duplicate ingredients can share one input stack. Processes one operation per cycle by default; the optional Extras Stack Upgrade adds parallel batches.
+- Upgrades: standard Mekanism upgrades plus Energy-Saving (up to 4, divides charging energy by 10 per level) and Capacity Expansion (up to 4, crafting factory only). Optional integrations: Mekanism Extras adds Stack/Creative upgrades and 4 advanced tiers; Mekanism: Empowered Unleashed adds its six upgrades.
+Supports native Mekanism/Mekanism Extras tier installers (shift + right-click, tier by tier; the Basic installer upgrades the untiered Universal machine) and optional JEI integration.
+Required: Powah and Mekanism. Optional: Mekanism Extras, Mekanism: Empowered Unleashed, JEI. Minecraft 1.21.1, NeoForge 21.1.190+, Java 21.
+'''
+
+[[dependencies.mekanism_powah]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.190,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="mekanism"
+type="required"
+versionRange="[10.7.19,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="mekanism_extras"
+type="optional"
+versionRange="[1.4.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="mekanism_empowered_unleashed"
+type="optional"
+versionRange="[21.1-1.0.2,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="powah"
+type="required"
+versionRange="[6.2.10,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mekanism_powah]]
+modId="jei"
+type="optional"
+versionRange="[19.53.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+
