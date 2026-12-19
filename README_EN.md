@@ -87,4 +87,4 @@ LICENSE                    MIT
 - **Powah! Rearchitected** is LGPLv3; it is a required dependency and the energizing recipe-data source. No Powah code or assets are bundled. Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations; their code is not bundled.
 - Thanks to the authors of Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, Powah! Rearchitected and JEI, and to the Factory Age modpack and Mekanical Create.
 
-> Not affiliated with or endorsed by the authors of Powah, Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, JEI or Factory Age.
+> Not affiliated with or endorsed by the authors of Powah, Mekanism, Mekanism Extras, Mekanism: Empowered Unleashed, JEI.
