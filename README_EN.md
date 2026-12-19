@@ -18,7 +18,6 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
   - **Energy-Saving Upgrade** (max 4, both kinds) — each level divides charging energy cost by 10 (4 levels = ÷10000, min 1 FE); applies to actual draw and displayed FE/t.
   - **Capacity Expansion Upgrade** (max 4, crafting factory only) — +2 input columns and +1 output column per level; locked columns reject insertion and drop contents when removed.
 - **Integrations** — native Mekanism/Mekanism Extras tier installers (shift + right-click, one tier at a time); JEI with two recipe categories, `+` transfer and info pages; standard Mekanism Speed/Energy/Muffling upgrades.
-- **Recipes** — any-colour glass ×2 + atomic alloy ×2 + osmium dust = Energy-Saving Upgrade; + gold dust = Capacity Expansion Upgrade. Existing Universal machine recipes are unchanged.
 
 ## Dependencies
 
