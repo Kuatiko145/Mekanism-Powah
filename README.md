@@ -38,14 +38,6 @@
 3. 从 [GitHub Releases](../../releases/latest)（或 CurseForge / Modrinth）下载 `Mekanism_Powah-NeoForge-1.21.1-1.5.0.jar`，放入客户端与服务端的 `mods/`。
 4. 删除所有旧版 Mekanism Powah jar。
 
-## 兼容性与重要提醒
-
-- **旧 `powah_charging_factory` 存档/物品不兼容**：1.2.0 起 modId 与命名空间为 `mekanism_powah`，未实现自动迁移。
-- **从 1.3.0 或更早升级充能合成工厂到 1.4+**：先取出机器里的全部物品与升级（输入/输出槽位从 12/4 变为 48/24 实现）；充能工厂不受影响。
-- **1.4.1+**：安装/拆除升级后，GUI 布局、JEI 箭头区域与显示 FE/t 会立即同步；额外的输出列是真实可用的。Stack 8 单批 512 件会先填满前 8 格，随后几 tick 继续填充额外列。
-- **旧存档移除可选联动（重要）**：在 Extras+Empowered 完整环境创建的存档，移除它们后 Absolute..Infinite 机器会消失；自定义升级的 NBT 序号在完整环境为 **16/17**、仅 Extras 为 **10/11**、两者皆无为 **7/8**，旧档里的 Energy-Saving / Capacity Expansion 可能无法识别。**移除可选 mod 前请备份存档并先取出相关机器与升级**；要继续旧档完整内容请保留 Extras+Empowered。
-- 本模组附带 Mixin（Upgrade 枚举扩展、UpgradeUtils 映射、能量容器 FE/t、可变槽位坐标）；已在完整、仅 Extras、仅必需三种服务端环境实测。图形客户端界面与 JEI 实机交互仍建议反馈前确认版本与 `latest.log`。
-
 ## 性能
 
 1.4.2 起对热路径做了重构（共享配方缓存、单原料物品索引、空闲扫描缓存、批次候选矩阵、起始计划复用、整批输出插入等），**不改变玩法数值**。最小依赖专用服务端微基准（14 条 energizing 配方，3 轮取最小 ns/tick，1.4.1 → 1.4.2）：
