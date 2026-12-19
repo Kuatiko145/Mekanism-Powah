@@ -88,6 +88,6 @@ LICENSE                    MIT
 - **代码、原创素材改动与文档**：MIT，见 [LICENSE](LICENSE)。
 - 方块主体贴图基于 **Mekanism（MIT）** 原版灌注工厂贴图修改；两种升级图标基于 **Mekanism（MIT）** 原版速度升级图标修改；Absolute..Infinite 的 LED 模型/贴图复制自 **Mekanism Extras（MIT）** 并在本模组命名空间内自包含。来源、PSD 与参考素材见 [texture-work/README.md](texture-work/README.md)。
 - **Powah! Rearchitected（LGPLv3）** 是必需依赖与充能配方数据来源；本 jar 不包含其代码或贴图。Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动，不包含其代码。
-- 感谢 Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、Powah! Rearchitected、JEI 的开发者，以及 Factory Age 整合包与 Mekanical Create。
+- 感谢 Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、Powah! Rearchitected、JEI 的开发者。
 
 > 本模组与 Powah、Mekanism、Mekanism Extras、Mekanism: Empowered Unleashed、JEI 的作者无隶属或背书关系。
