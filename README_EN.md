@@ -7,13 +7,13 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
 
 [中文 README](README.md) · [Changelog](CHANGELOG.md) · [中文更新日志](CHANGELOG_ZH.md) · [Download (GitHub Releases)](../../releases/latest) · [Texture provenance](texture-work/README.md)
 
-> **Current release: 1.5.0** — only **Powah! Rearchitected + Mekanism** are required; Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations.
+> **Current release: 1.6.0** — Charging Crafting Factories now process **1/3/5/7/9/11/13/15/17 parallel operations per cycle by tier**. Only **Powah! Rearchitected + Mekanism** are required; Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations.
 
 ## Features
 
 - **Two machine families × up to nine tiers**
   - **Charging Factory** — runs single-input Powah energizing recipes. Universal keeps a Crusher-style single line; Basic..Ultimate have 3/5/7/9 processing lines; with Mekanism Extras, Absolute..Infinite add 11/13/15/17 lines. Stackable inputs, Auto-sort (auto-split) and Stack batch processing. It does **not** charge batteries/tools with FE.
-  - **Charging Crafting Factory** — runs multi-input Powah energizing recipes (2–12 ingredients, including KubeJS/datapack recipes); duplicate ingredients can share one stack. Default **4×4 inputs + 4×2 outputs**; Capacity Expansion adds 2 input columns + 1 output column per level, up to **4×12 inputs + 4×6 outputs**.
+  - **Charging Crafting Factory** — runs multi-input Powah energizing recipes (2–12 ingredients, including KubeJS/datapack recipes); duplicate ingredients can share one stack. Default **4×4 inputs + 4×2 outputs**; Capacity Expansion adds 2 input columns + 1 output column per level, up to **4×12 inputs + 4×6 outputs**. Processes **1 / 3 / 5 / 7 / 9 / 11 / 13 / 15 / 17 operations per cycle by tier** (Universal..Infinite, matching the Charging Factory line counts); the optional Extras Stack Upgrade further multiplies the batch by 2^level. Actual batches are still limited by available inputs and unlocked output room.
 - **Custom upgrades**
   - **Energy-Saving Upgrade** (max 4, both kinds) — each level divides charging energy cost by 10 (4 levels = ÷10000, min 1 FE); applies to actual draw and displayed FE/t.
   - **Capacity Expansion Upgrade** (max 4, crafting factory only) — +2 input columns and +1 output column per level; locked columns reject insertion and drop contents when removed.
@@ -36,12 +36,12 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
 
 1. Install Minecraft 1.21.1, NeoForge 21.1.190+ and Java 21.
 2. Install **Powah! Rearchitected** and **Mekanism** (required); optionally install Mekanism Extras, Empowered Unleashed and JEI.
-3. Download `Mekanism_Powah-NeoForge-1.21.1-1.5.0.jar` from [GitHub Releases](../../releases/latest) (or CurseForge / Modrinth) into `mods/` on client and server.
+3. Download `Mekanism_Powah-NeoForge-1.21.1-1.6.0.jar` from [GitHub Releases](../../releases/latest) (or CurseForge / Modrinth) into `mods/` on client and server.
 4. Remove any older Mekanism Powah jar.
 
 ## Performance
 
-A 1.4.2 optimization pass reworked the hot paths without changing gameplay values: shared recipe cache, item-indexed single-ingredient lookup, cached idle scans, batch candidate matrices, start-plan reuse and whole-batch output insertion. Dedicated-server microbenchmark (minimal dependency set, 14 energizing recipes, 3 rounds, min ns/tick, 1.4.1 → 1.4.2): idle crafting −65.5% to −96.7%, active Stack-8 crafting −52.6%, idle charging −88.3%/−88.8%, active 17-lane charging −50.2%. These are server-thread microbenchmarks, not full-modpack TPS or client rendering. 1.5.0 only adds cached availability checks on those paths and was not re-benchmarked. See [CHANGELOG.md](CHANGELOG.md) for details.
+A 1.4.2 optimization pass reworked the hot paths without changing gameplay values: shared recipe cache, item-indexed single-ingredient lookup, cached idle scans, batch candidate matrices, start-plan reuse and whole-batch output insertion. Dedicated-server microbenchmark (minimal dependency set, 14 energizing recipes, 3 rounds, min ns/tick, 1.4.1 → 1.4.2): idle crafting −65.5% to −96.7%, active Stack-8 crafting −52.6%, idle charging −88.3%/−88.8%, active 17-lane charging −50.2%. These are server-thread microbenchmarks, not full-modpack TPS or client rendering. 1.5.0 only added cached availability checks on those paths; 1.6.0 changes batch sizes via tier parallelism (up to 1..17 × Stack, still clamped by inputs and outputs) and was not re-benchmarked. See [CHANGELOG.md](CHANGELOG.md) for details.
 
 ## Building from source
 

@@ -54,8 +54,17 @@ public enum ChargingMachineTier {
         return id;
     }
 
-    /** Number of independent charging lines: 1 (untiered), then 3/5/7/9/11/13/15/17. */
+    /**
+     * Tier parallelism: 1 (untiered), then 3/5/7/9/11/13/15/17.
+     * Used as the Charging Factory's independent line count and as the Charging
+     * Crafting Factory's base operations per cycle.
+     */
     public int chargeLines() {
+        return chargeLines;
+    }
+
+    /** Alias of {@link #chargeLines()} with a machine-kind-neutral name. */
+    public int parallelism() {
         return chargeLines;
     }
 

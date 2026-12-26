@@ -15,11 +15,13 @@ import net.neoforged.fml.common.Mod;
  *     above expose 3/5/7/9/11/13/15/17 processing lines with stackable inputs
  *     and Mekanism's Auto-sort / auto-split tab.</li>
  *     <li>Charging Crafting Factory: runs multi-input Powah energizing recipes,
- *     including recipes added by KubeJS or datapacks; fixed 12 input slots
- *     (4 rows x 3 columns), 4 output slots and an energy slot; duplicate
- *     ingredients may come from one stack; compact centred native GUI with a
- *     progress arrow and left-hand power bar; one operation per cycle unless
- *     an Extras Stack Upgrade is installed.</li>
+ *     including recipes added by KubeJS or datapacks; 4 rows x 4 columns of
+ *     inputs and 4 rows x 2 columns of outputs by default (expandable with
+ *     Capacity Expansion), plus an energy slot; duplicate ingredients may come
+ *     from one stack; compact centred native GUI with a progress arrow and
+ *     left-hand power bar. It processes 1/3/5/7/9/11/13/15/17 operations per
+ *     cycle by tier (Universal..Infinite); the optional Extras Stack Upgrade
+ *     further multiplies that batch by 2^level.</li>
  * </ul>
  */
 @Mod(ModRegistry.MODID)

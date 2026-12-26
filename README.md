@@ -6,13 +6,13 @@
 
 [English README](README_EN.md) · [Changelog (English)](CHANGELOG.md) · [中文更新日志](CHANGELOG_ZH.md) · [下载（GitHub Releases）](../../releases/latest) · [贴图来源与说明](texture-work/README.md)
 
-> **当前版本：1.5.0** — 必需前置只有 **Powah! Rearchitected + Mekanism**；Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动。
+> **当前版本：1.6.0** — 充能合成工厂按等级获得 **1/3/5/7/9/11/13/15/17 并行**；必需前置只有 Powah! Rearchitected + Mekanism，Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动。
 
 ## 内容一览
 
 - **两种机器 × 最多九个等级**
   - **充能工厂（Charging Factory）**：运行单原料 Powah 充能配方。Universal 为粉碎机式单线；Basic..Ultimate 为 3/5/7/9 条产线；安装 Mekanism Extras 后增加 Absolute / Supreme / Cosmic / Infinite（11/13/15/17 条）。支持输入堆叠、自动平分（Auto-sort）与堆叠批处理；**不**给电池/工具充 FE。
-  - **充能合成工厂（Charging Crafting Factory）**：运行 2–12 原料的 Powah 充能合成配方（含 KubeJS/数据包配方）；重复原料可堆叠在一格。默认 **4×4 输入 + 4×2 输出**；扩展容量升级每级 +2 输入列/+1 输出列，最高 **4×12 输入 + 4×6 输出**。
+  - **充能合成工厂（Charging Crafting Factory）**：运行 2–12 原料的 Powah 充能合成配方（含 KubeJS/数据包配方）；重复原料可堆叠在一格。默认 **4×4 输入 + 4×2 输出**；扩展容量升级每级 +2 输入列/+1 输出列，最高 **4×12 输入 + 4×6 输出**。每周期按等级并行 **1 / 3 / 5 / 7 / 9 / 11 / 13 / 15 / 17** 次合成（Universal..Infinite，与充能工厂产线数一一对应）；Extras Stack 升级继续按 2^等级 进一步倍乘，实际批次仍受可用原料与解锁的输出空间限制。
 - **自定义升级**
   - **节能升级 Energy-Saving Upgrade**（上限 4，两种机器）：每级充能耗电 ÷10（4 级 ÷10000，最低 1 FE）；实际抽能与显示 FE/t 同步。
   - **扩展容量升级 Capacity Expansion Upgrade**（上限 4，仅合成工厂）：每级 +2 输入列、+1 输出列；锁定的列不可放入，拆除升级时多余物品掉落。
@@ -35,7 +35,7 @@
 
 1. 安装 Minecraft 1.21.1、NeoForge 21.1.190+ 与 Java 21。
 2. 安装必需前置 **Powah! Rearchitected** 与 **Mekanism**（以及它们自身的前置）；按需安装 Mekanism Extras、Empowered Unleashed、JEI。
-3. 从 [GitHub Releases](../../releases/latest)（或 CurseForge / Modrinth）下载 `Mekanism_Powah-NeoForge-1.21.1-1.5.0.jar`，放入客户端与服务端的 `mods/`。
+3. 从 [GitHub Releases](../../releases/latest)（或 CurseForge / Modrinth）下载 `Mekanism_Powah-NeoForge-1.21.1-1.6.0.jar`，放入客户端与服务端的 `mods/`。
 4. 删除所有旧版 Mekanism Powah jar。
 
 ## 性能
@@ -52,7 +52,7 @@
 | 充能空闲：17 线产物已满 | 2,754.2 | 309.3 | −88.8% |
 | 充能活跃：17 线钻石 + Creative | 7,131.5 | 3,552.0 | −50.2% |
 
-以上为服务端线程微基准，不等同于完整整合包 TPS 或客户端渲染性能；完整环境配方更多时索引收益通常更明显。1.5.0 仅在热路径增加启动时缓存的布尔/空值判断，未重新基准。详细版本记录见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG_ZH.md](CHANGELOG_ZH.md)。
+以上为服务端线程微基准，不等同于完整整合包 TPS 或客户端渲染性能；完整环境配方更多时索引收益通常更明显。1.5.0 仅在热路径增加启动时缓存的布尔/空值判断；1.6.0 的等级并行主要改变每批操作数（每批最多 1..17 × Stack，受原料与输出空间限制），未重新跑微基准。详细版本记录见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG_ZH.md](CHANGELOG_ZH.md)。
 
 ## 从源码构建
 

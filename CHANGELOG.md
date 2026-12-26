@@ -5,6 +5,43 @@ Format loosely follows Keep a Changelog; dates are release dates.
 
 [中文更新日志](CHANGELOG_ZH.md) · [README](README.md) · [English README](README_EN.md)
 
+## 1.6.0 — Tier-based parallelism for Charging Crafting Factories (2026-12-26)
+
+Charging Crafting Factories now process multiple parallel operations per cycle
+according to their tier — the same ladder as Charging Factory lanes:
+
+| Tier | Universal | Basic | Advanced | Elite | Ultimate | Absolute | Supreme | Cosmic | Infinite |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Operations per cycle | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 |
+
+- The tier value is the base batch size; Mekanism Extras' Stack Upgrade still
+  multiplies it by 2^level (e.g. Basic + Stack 1 = 6 ops/cycle, Stack 2 = 12).
+  The actual batch is clamped by available inputs and unlocked output room,
+  exactly like the previous single-operation batches.
+- Batch work (`workRequired`) and energy cost scale with the number of planned
+  operations, so per-item energy cost is unchanged; higher tiers finish the
+  same recipe in the same base time but process more items together. Creative
+  Upgrade instantly completes the tier-sized batch.
+- Universal crafting factories keep 1 operation/cycle; Basic..Ultimate use
+  3/5/7/9; Absolute..Infinite use 11/13/15/17 when Mekanism Extras is installed.
+  The existing save format is unchanged: an in-progress batch keeps its saved
+  size and finishes normally; the next batch uses the new tier capacity.
+- Metadata: version 1.6.0; `issueTrackerURL` / `displayURL` now point to
+  https://github.com/Kuatiko145/Mekanism-Powah ; credits updated.
+- Verification (dedicated NeoForge 21.1.262 server):
+  - Full environment (Powah+Mekanism+Extras+Empowered): every registered tier's
+    real first batch produced 2/6/10/14/18/22/26/30/34 energized steel
+    (1/3/5/7/9/11/13/15/17 operations × 2 output), plus Basic multi-batch,
+    input-limited, output-limited, Stack×2, Creative, and Charging Factory
+    regression checks — **27 PASS / 0 FAIL**.
+  - Powah+Mekanism-only environment: Universal..Ultimate first batches
+    (2/6/10/14/18) and all boundary checks — **15 PASS / 0 FAIL**.
+  - Final jar smokes: full 3289 recipes `Done (9.499s)`, minimal 3086 recipes
+    `Done (9.113s)`, exit 0.
+  - Jar: 208,551 bytes, SHA-256
+    `385EF30F1CF77ECE433B65B67A5BCB8778C6034A90442E21D718A2916D6BF57D`,
+    45 class entries; resource validation 131 JSON / 30 external refs PASS.
+
 ## 1.5.0 — Optional dependencies and integrations (2026-12-19)
 
 **Only Powah! Rearchitected and Mekanism are required now.** Mekanism Extras,

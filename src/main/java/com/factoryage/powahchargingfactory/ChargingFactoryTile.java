@@ -59,6 +59,12 @@ import owmii.powah.block.energizing.EnergizingRecipe;
  *     Mekanism/Empowered's standard side-config and ejector components;</li>
  *     <li>Mekanism Extras' Stack and Creative upgrades are implemented below.</li>
  * </ul>
+ *
+ * <p>Parallelism follows the tier table 1/3/5/7/9/11/13/15/17: the Charging
+ * Factory has that many independent lanes (each further multiplied by the
+ * Extras Stack Upgrade), and the Charging Crafting Factory processes that many
+ * operations per cycle (also further multiplied by Stack). A crafting batch is
+ * still clamped by available inputs and active output room.
  */
 public class ChargingFactoryTile extends TileEntityConfigurableMachine {
 
@@ -613,17 +619,25 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
         return 1 << level;
     }
 
-    /**
-     * Recipe operations per cycle. Base tier no longer adds parallel work: a
-     * machine processes exactly one operation per cycle unless Extras' Stack
-     * Upgrade is installed, which multiplies this by 2^level. Both machine
-     * kinds use this as their batch cap: charging crafting factories plan a
-     * multi-ingredient batch, charging factories process the same number of
-     * single-item operations per lane (further limited by input count and
-     * output room).
-     */
-    public int getParallelCapacity() {
+    /** Batch capacity of one charging lane: 2^Stack level (1 without Extras). */
+    public int getChargingLaneBatchCapacity() {
         return this.getStackFactor();
+    }
+
+    /** Tier parallelism: 1/3/5/7/9/11/13/15/17 (lines for chargers, base ops per cycle for crafters). */
+    public int getTierParallelism() {
+        return this.tier == null ? 1 : this.tier.parallelism();
+    }
+
+    /**
+     * Operations the Charging Crafting Factory plans per cycle: tier
+     * parallelism (1/3/5/7/9/11/13/15/17) multiplied by the Extras Stack
+     * Upgrade factor 2^level. The actual batch is further clamped by available
+     * inputs and active output room in {@link #planBatch(CraftingRecipe, int)}.
+     */
+    public int getCraftingParallelCapacity() {
+        long capacity = (long) this.getTierParallelism() * (long) this.getStackFactor();
+        return (int) Math.min(Integer.MAX_VALUE, capacity);
     }
 
     /** All input inventory slots in menu order (48 max for crafting, 1..17 for chargers). */
@@ -908,7 +922,7 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
 
     /**
      * Batch size for one charging lane. Stack Upgrade parallelism
-     * ({@link #getParallelCapacity()}) is clamped by available input items and
+     * ({@link #getChargingLaneBatchCapacity()}) is clamped by available input items and
      * output room so a completion can never overdraw the input stack or
      * overfill the lane output slot. A lane that is waiting for output room
      * keeps its previous batch size ({@code fallback}) instead of cancelling.
@@ -925,7 +939,7 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
         if (capacityOps <= 0) {
             return Math.max(1, fallback);
         }
-        int ops = Math.min(this.getParallelCapacity(), Math.min(input.getCount(), capacityOps));
+        int ops = Math.min(this.getChargingLaneBatchCapacity(), Math.min(input.getCount(), capacityOps));
         return Math.max(1, ops);
     }
 
@@ -1303,7 +1317,7 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
                 this.batchDisplay = 0;
                 return false;
             }
-            BatchPlan plan = this.planBatch(active, this.getParallelCapacity());
+            BatchPlan plan = this.planBatch(active, this.getCraftingParallelCapacity());
             if (plan == null || plan.crafted <= 0) {
                 this.progressScaled = 0;
                 this.batchDisplay = 0;
@@ -1743,7 +1757,8 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
         }
         // Insert the whole batch as one logical stack per pass: this produces
         // the same slot fill order as inserting resultCount items per craft, but
-        // avoids activeOps separate insertItem calls (up to 256 with Stack 8).
+        // avoids activeOps separate insertItem calls (tier parallelism x Stack
+        // factor, still clamped by active output capacity).
         int remaining = this.insertCraftOutputBatch(result, recipe.resultCount * this.activeOps, activeOutputs);
         if (remaining > 0 && level != null) {
             net.minecraft.world.Containers.dropItemStack(level, this.worldPosition.getX() + 0.5D,
