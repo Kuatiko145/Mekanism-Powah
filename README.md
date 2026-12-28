@@ -6,7 +6,7 @@
 
 [English README](README_EN.md) · [Changelog (English)](CHANGELOG.md) · [中文更新日志](CHANGELOG_ZH.md) · [下载（GitHub Releases）](../../releases/latest) · [贴图来源与说明](texture-work/README.md)
 
-> **当前版本：1.6.0** — 充能合成工厂按等级获得 **1/3/5/7/9/11/13/15/17 并行**；必需前置只有 Powah! Rearchitected + Mekanism，Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动。
+> **当前版本：1.6.1** — 修复与 Mekanism Extras 1.4.2 兼容时的放置崩溃（同时兼容 1.4.1 / 1.4.2+）；充能合成工厂按等级获得 **1/3/5/7/9/11/13/15/17 并行**；必需前置只有 Powah! Rearchitected + Mekanism，Mekanism Extras、Mekanism: Empowered Unleashed、JEI 为可选联动。
 
 ## 内容一览
 
@@ -35,7 +35,7 @@
 
 1. 安装 Minecraft 1.21.1、NeoForge 21.1.190+ 与 Java 21。
 2. 安装必需前置 **Powah! Rearchitected** 与 **Mekanism**（以及它们自身的前置）；按需安装 Mekanism Extras、Empowered Unleashed、JEI。
-3. 从 [GitHub Releases](../../releases/latest)（或 CurseForge / Modrinth）下载 `Mekanism_Powah-NeoForge-1.21.1-1.6.0.jar`，放入客户端与服务端的 `mods/`。
+3. 从 [GitHub Releases](../../releases/latest)（或 CurseForge / Modrinth）下载 `Mekanism_Powah-NeoForge-1.21.1-1.6.1.jar`，放入客户端与服务端的 `mods/`。
 4. 删除所有旧版 Mekanism Powah jar。
 
 ## 性能

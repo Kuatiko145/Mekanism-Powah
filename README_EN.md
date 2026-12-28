@@ -7,7 +7,7 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
 
 [中文 README](README.md) · [Changelog](CHANGELOG.md) · [中文更新日志](CHANGELOG_ZH.md) · [Download (GitHub Releases)](../../releases/latest) · [Texture provenance](texture-work/README.md)
 
-> **Current release: 1.6.0** — Charging Crafting Factories now process **1/3/5/7/9/11/13/15/17 parallel operations per cycle by tier**. Only **Powah! Rearchitected + Mekanism** are required; Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations.
+> **Current release: 1.6.1** — Fixes a placement crash with Mekanism Extras 1.4.2 (compatible with both 1.4.1 and 1.4.2+); Charging Crafting Factories process **1/3/5/7/9/11/13/15/17 parallel operations per cycle by tier**. Only **Powah! Rearchitected + Mekanism** are required; Mekanism Extras, Mekanism: Empowered Unleashed and JEI are optional integrations.
 
 ## Features
 
@@ -36,7 +36,7 @@ It brings Powah energizing into Mekanism-style factories: Charging Factories and
 
 1. Install Minecraft 1.21.1, NeoForge 21.1.190+ and Java 21.
 2. Install **Powah! Rearchitected** and **Mekanism** (required); optionally install Mekanism Extras, Empowered Unleashed and JEI.
-3. Download `Mekanism_Powah-NeoForge-1.21.1-1.6.0.jar` from [GitHub Releases](../../releases/latest) (or CurseForge / Modrinth) into `mods/` on client and server.
+3. Download `Mekanism_Powah-NeoForge-1.21.1-1.6.1.jar` from [GitHub Releases](../../releases/latest) (or CurseForge / Modrinth) into `mods/` on client and server.
 4. Remove any older Mekanism Powah jar.
 
 ## Performance

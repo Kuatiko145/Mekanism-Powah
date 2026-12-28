@@ -363,7 +363,7 @@ public class ChargingFactoryTile extends TileEntityConfigurableMachine {
         // TileEntityMekanism.recalculateUpgrades above. Optional integration:
         // skip this entirely when Extras is not installed.
         if (ModUpgrades.extrasLoaded() && this.energyContainer != null) {
-            ExtrasCompat.recalculateCreativeEnergy(this.energyContainer, upgrade);
+            ExtrasCompat.recalculateCreativeEnergy(this, this.energyContainer, upgrade);
         }
         if (upgrade == ModUpgrades.ENERGY_SAVING && this.energyContainer != null) {
             // Mekanism only refreshes currentEnergyPerTick for SPEED/ENERGY.

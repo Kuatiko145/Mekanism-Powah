@@ -5,6 +5,38 @@ Format loosely follows Keep a Changelog; dates are release dates.
 
 [中文更新日志](CHANGELOG_ZH.md) · [README](README.md) · [English README](README_EN.md)
 
+## 1.6.1 — Fix crash on placement with Mekanism Extras 1.4.2 (2026-12-28)
+
+- **Fix placement crash:** Mekanism Extras 1.4.2 renamed its
+  `IMixinMachineEnergyContainer` helper method from
+  `mekanism_Extras$extraRecalculateUpgrades(Upgrade)` to
+  `mekextras$extraRecalculateUpgrades(Upgrade)`, causing a `NoSuchMethodError`
+  when placing any Charging Factory or Charging Crafting Factory (via
+  `TileEntityMekanism.applyImplicitComponents` →
+  `ChargingFactoryTile.recalculateUpgrades`).
+- `ExtrasCompat` now resolves the Extras helper dynamically via a cached
+  `MethodHandle` (supporting **Mekanism Extras 1.4.1, 1.4.2, and future prefix
+  renames**), with a direct Mekanism public `MachineEnergyContainer` API
+  fallback if the mixin helper is absent.
+- Hardened Creative upgrade recalculation so adding or removing a standard
+  Energy upgrade while Creative is installed keeps infinite capacity and stored
+  energy (`Long.MAX_VALUE`) intact.
+- Gameplay values, recipes, textures and save format are unchanged.
+- Verification (dedicated NeoForge 21.1.262 server):
+  - **Extras 1.4.2 + Mekanism 10.7.20.86:** all 18 machines placed with
+    `applyComponentsFromItemStack` and full `recalculateUpgrades`, dynamic
+    `MethodHandle` verified, Creative install / Energy add+remove / instant
+    batch / removal, Energy-Saving scaling, normal charging & crafting —
+    **49 PASS / 0 FAIL**; final jar smoke 3279 recipes `Done (0.851s)`, exit 0.
+  - **Extras 1.4.1 + Mekanism 10.7.19.85 + Empowered:** same full regression —
+    **49 PASS / 0 FAIL**; final jar smoke 3289 recipes `Done (0.992s)`, exit 0.
+  - **Powah + Mekanism 10.7.20.86 only (minimal):** 10 base machines placement,
+    Energy-Saving, and normal runs — **23 PASS / 0 FAIL**; final jar smoke 3086
+    recipes `Done (0.927s)`, exit 0.
+  - Jar: 209,891 bytes, SHA-256
+    `685F13F5A7EC15F5933F7E2BAB41C2BA5008C2A05800AA59660DE92DC9D5872E`,
+    45 class entries; resource validation 131 JSON / 30 external refs PASS.
+
 ## 1.6.0 — Tier-based parallelism for Charging Crafting Factories (2026-12-26)
 
 Charging Crafting Factories now process multiple parallel operations per cycle

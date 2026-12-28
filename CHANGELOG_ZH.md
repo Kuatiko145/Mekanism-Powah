@@ -2,6 +2,18 @@
 
 [English changelog](CHANGELOG.md) · [README](README.md)
 
+## 1.6.1 — 修复 Mekanism Extras 1.4.2 放置崩溃（2026-12-28）
+
+- **修复放置崩溃**：Mekanism Extras 1.4.2 将 `IMixinMachineEnergyContainer` 的 Mixin 辅助方法由 `mekanism_Extras$extraRecalculateUpgrades(Upgrade)` 重命名为 `mekextras$extraRecalculateUpgrades(Upgrade)`，导致 1.6.0 在安装 Extras 1.4.2 的整合包中放置任意充能工厂或充能合成工厂时，在 `TileEntityMekanism.applyImplicitComponents` → `ChargingFactoryTile.recalculateUpgrades` 触发 `NoSuchMethodError` 崩溃。
+- `ExtrasCompat` 改为通过 `MethodHandle` 在运行时动态解析 Extras 的 `extraRecalculateUpgrades(Upgrade)` 方法，**同时兼容 Mekanism Extras 1.4.1、1.4.2 及后续可能的前缀变更**，并在方法不可用时提供 Mekanism 公共能量容器 API 回退。
+- 顺带加固创造升级边界：已安装创造升级时，增删原版能量升级不再把容量从 `Long.MAX_VALUE` 缩小回有限值。
+- 玩法数值、配方、贴图与存档格式不变。
+- 验证（专用 NeoForge 21.1.262 服务端）：
+  - **Extras 1.4.2 + Mekanism 10.7.20.86（ALLALLALL 依赖）**：全部 18 台机器放置 + `applyComponentsFromItemStack` + 全升级 `recalculateUpgrades`、`MethodHandle` 命中、创造升级安装/增删能量升级/瞬间批量合成/拆除、节能升级倍率、充能/合成工厂正常加工——**49 PASS / 0 FAIL**；最终包冒烟 3279 配方 `Done (0.851s)`，退出码 0。
+  - **Extras 1.4.1 + Mekanism 10.7.19.85 + Empowered（Factory Age 依赖）**：同样全项回归——**49 PASS / 0 FAIL**；最终包冒烟 3289 配方 `Done (0.992s)`，退出码 0。
+  - **仅 Powah + Mekanism 10.7.20.86（最小依赖）**：10 台基础机器放置与组件应用、节能升级与正常加工——**23 PASS / 0 FAIL**；最终包冒烟 3086 配方 `Done (0.927s)`，退出码 0。
+  - jar：209,891 字节，SHA-256 `685F13F5A7EC15F5933F7E2BAB41C2BA5008C2A05800AA59660DE92DC9D5872E`，45 个 class；资源校验（两套 mods 目录）131 JSON / 30 外部引用 PASS。
+
 ## 1.6.0 — 充能合成工厂按等级并行（2026-12-26）
 
 充能合成工厂现在每周期按等级并行处理多次合成，数值与充能工厂产线数一致：
